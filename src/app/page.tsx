@@ -71,7 +71,7 @@ export default function Home() {
             </Button>
             <Button
               variant="outline"
-              className="rounded-full border border-gray-500 hover:bg-gray-800"
+              className="rounded-full border border-gray-500 text-black hover:text-white hover:bg-gray-800"
             >
               Watch Demo
             </Button>
