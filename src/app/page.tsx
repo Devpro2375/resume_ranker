@@ -1,102 +1,220 @@
-import Image from "next/image";
+// app/page.js
+
+import Head from "next/head";
+import { Inter, Playfair_Display } from "next/font/google";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Users,
+  Zap,
+  ShieldCheck,
+  Code2,
+  CheckCircle2,
+} from "lucide-react";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  weight: ["400", "700"],
+});
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div
+      className={`${inter.variable} ${playfair.variable} min-h-screen bg-[#0B0F19] text-[#E5E7EB] font-sans`}
+    >
+      <Head>
+        <title>Smart Resume Ranker</title>
+        <meta
+          name="description"
+          content="AI-powered, transparent resume ranking for fair and efficient candidate screening."
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+      </Head>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Navbar */}
+      <nav className="fixed top-0 left-0 w-full z-50 bg-[#0B0F19]/80 backdrop-blur-lg border-b border-gray-800">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <h1 className="font-display text-2xl font-bold text-[#F5B301]">
+            Smart Resume Ranker
+          </h1>
+          <div className="space-x-6 hidden md:flex">
+            <a href="#features" className="hover:text-[#F5B301] transition">
+              Features
+            </a>
+            <a href="#how" className="hover:text-[#F5B301] transition">
+              How It Works
+            </a>
+            <a href="#tech" className="hover:text-[#F5B301] transition">
+              Technology
+            </a>
+          </div>
+          <Button className="bg-[#F5B301] text-[#0B0F19] font-semibold rounded-full hover:bg-[#d49a00]">
+            Get Free Demo
+          </Button>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* Hero */}
+      <header className="relative h-screen flex items-center justify-center px-6 text-center bg-gradient-to-b from-[#0B0F19] via-[#111827] to-black">
+        <div className="relative z-10 max-w-4xl">
+          <h1 className="font-display text-6xl md:text-7xl font-extrabold mb-6 text-[#F5B301] leading-tight">
+            Fair, Transparent & AI-Powered Hiring
+          </h1>
+          <p className="text-xl md:text-2xl mb-8 text-gray-300 leading-relaxed">
+            Revolutionize recruitment with AI that explains every decision. No
+            bias, no black boxes—just efficient, trustworthy candidate ranking.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Button className="bg-[#F5B301] hover:bg-[#d49a00] text-[#0B0F19] font-bold py-4 px-8 rounded-full">
+              Start Ranking Resumes
+            </Button>
+            <Button
+              variant="outline"
+              className="rounded-full border border-gray-500 hover:bg-gray-800"
+            >
+              Watch Demo
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Features */}
+      <section
+        id="features"
+        className="py-24 px-6 md:px-12 bg-[#111827] border-t border-gray-800"
+      >
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-bold mb-16 text-[#F5B301]">
+            Why Choose Smart Resume Ranker?
+          </h2>
+          <div className="grid md:grid-cols-3 gap-10">
+            {[
+              {
+                icon: <ShieldCheck className="w-12 h-12 text-[#F5B301]" />,
+                title: "Fair & Transparent",
+                desc: "Explainable AI shows why each candidate ranks—build trust in every decision.",
+              },
+              {
+                icon: <Zap className="w-12 h-12 text-[#F5B301]" />,
+                title: "Lightning Fast",
+                desc: "Screen hundreds of resumes in seconds while ensuring quality matches.",
+              },
+              {
+                icon: <Users className="w-12 h-12 text-[#F5B301]" />,
+                title: "Human-Centric",
+                desc: "No bias. Just insights that help recruiters focus on people, not paperwork.",
+              },
+            ].map((f, i) => (
+              <Card
+                key={i}
+                className="bg-[#0B0F19] border border-gray-700 shadow-lg rounded-2xl hover:scale-105 transition"
+              >
+                <CardContent className="flex flex-col items-center text-center p-8">
+                  {f.icon}
+                  <h3 className="text-2xl font-bold mt-4 mb-2 text-[#F5B301]">
+                    {f.title}
+                  </h3>
+                  <p className="text-gray-300">{f.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works */}
+      <section
+        id="how"
+        className="py-24 px-6 md:px-12 bg-[#0B0F19] border-t border-gray-800"
+      >
+        <div className="max-w-6xl mx-auto">
+          <h2 className="font-display text-4xl md:text-5xl font-bold text-center mb-16 text-[#F5B301]">
+            How It Works
+          </h2>
+          <div className="grid md:grid-cols-3 gap-12">
+            {[
+              {
+                step: "Upload & Classify",
+                desc: "Add your job description & resumes. Our AI instantly categorizes them.",
+              },
+              {
+                step: "Rank & Score",
+                desc: "TF-IDF + Cosine Similarity ensure precise matching with transparent scores.",
+              },
+              {
+                step: "Explain & Decide",
+                desc: "See keyword matches and insights for data-driven, bias-free hiring.",
+              },
+            ].map((s, i) => (
+              <div
+                key={i}
+                className="flex flex-col items-center text-center p-6 bg-[#111827] border border-gray-700 rounded-xl shadow-lg"
+              >
+                <CheckCircle2 className="w-14 h-14 text-[#F5B301] mb-4" />
+                <h3 className="text-2xl font-bold text-[#F5B301] mb-2">
+                  {s.step}
+                </h3>
+                <p className="text-gray-300">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Tech */}
+      <section
+        id="tech"
+        className="py-24 px-6 md:px-12 bg-[#111827] border-t border-gray-800"
+      >
+        <div className="max-w-6xl mx-auto text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-bold mb-16 text-[#F5B301]">
+            Powered by Modern Tech
+          </h2>
+          <div className="grid md:grid-cols-2 gap-12 text-left">
+            <div>
+              <h3 className="text-2xl font-bold text-[#F5B301] mb-4">
+                Backend
+              </h3>
+              <ul className="space-y-3 text-gray-300 text-lg">
+                <li>⚡ Python (ML & NLP)</li>
+                <li>⚡ Flask APIs</li>
+                <li>⚡ Scikit-learn models</li>
+                <li>⚡ NLTK text processing</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-[#F5B301] mb-4">
+                Frontend
+              </h3>
+              <ul className="space-y-3 text-gray-300 text-lg">
+                <li>✨ Next.js performance</li>
+                <li>✨ ShadCN UI library</li>
+                <li>✨ Tailwind CSS styling</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="py-24 px-6 md:px-12 text-center bg-[#0B0F19] border-t border-gray-800">
+        <h2 className="font-display text-4xl md:text-5xl font-bold mb-6 text-[#F5B301]">
+          Ready to Transform Hiring?
+        </h2>
+        <p className="text-xl mb-8 text-gray-300">
+          Join 100+ recruiters already hiring smarter. Get your free demo now.
+        </p>
+        <Button className="bg-[#F5B301] hover:bg-[#d49a00] text-[#0B0F19] font-bold py-4 px-8 rounded-full">
+          Get Free Demo
+        </Button>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 text-center bg-black border-t border-gray-800">
+        <p className="text-gray-400">
+          &copy; 2025 Smart Resume Ranker · Empowering Fair Hiring Worldwide
+        </p>
       </footer>
     </div>
   );
